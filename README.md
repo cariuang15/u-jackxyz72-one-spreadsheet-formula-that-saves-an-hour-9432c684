@@ -13,7 +13,7 @@ pack-rounded reorder list in a single spill — replacing the weekly
 scan, subtract, round-to-supplier-packs and sort-by-hand chore:
 
 ```
-=LET(r,FILTER(A2:F500,(A2:A500<>"")*(C2:C500<>"")*(C2:C500<D2:D500)*(E2:E500>C2:C500)),IFERROR(SORT(HSTACK(INDEX(r,,1),INDEX(r,,2),INDEX(r,,3),CEILING(INDEX(r,,5)-INDEX(r,,3),INDEX(r,,6))),4,-1),"✓ All stocked"))
+=LET(r,FILTER(A2:F500,(A2:A500<>"")*(C2:C500<>"")*(C2:C500<D2:D500)*(E2:E500>C2:C500)),IFERROR(SORT(HSTACK(INDEX(r,,1),INDEX(r,,2),INDEX(r,,3),CEILING(INDEX(r,,5)-INDEX(r,,3),IF(INDEX(r,,6)>0,INDEX(r,,6),1))),4,-1),"✓ All stocked"))
 ```
 
 `main.py` writes the judged entry text (formula, tiny example table,
